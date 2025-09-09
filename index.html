@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Регистрация и вход</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    input { margin: 5px; padding: 8px; }
+    button { padding: 8px 15px; margin: 5px; cursor: pointer; }
+    .box { border: 1px solid #ccc; padding: 20px; margin: 20px auto; width: 300px; border-radius: 8px; }
+    #status { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Добро пожаловать!</h1>
+
+  <div class="box">
+    <h2>Регистрация</h2>
+    <input id="regUser" placeholder="Логин"><br>
+    <input id="regPass" type="password" placeholder="Пароль"><br>
+    <button onclick="register()">Зарегистрироваться</button>
+  </div>
+
+  <div class="box">
+    <h2>Вход</h2>
+    <input id="logUser" placeholder="Логин"><br>
+    <input id="logPass" type="password" placeholder="Пароль"><br>
+    <button onclick="login()">Войти</button>
+  </div>
+
+  <p id="status"></p>
+
+  <script>
+    function register() {
+      let user = document.getElementById("regUser").value;
+      let pass = document.getElementById("regPass").value;
+
+      if (user && pass) {
+        localStorage.setItem("user", user);
+        localStorage.setItem("pass", pass);
+        document.getElementById("status").innerText = "Регистрация успешна!";
+      } else {
+        document.getElementById("status").innerText = "Введите логин и пароль.";
+      }
+    }
+
+    function login() {
+      let user = document.getElementById("logUser").value;
+      let pass = document.getElementById("logPass").value;
+      let savedUser = localStorage.getItem("user");
+      let savedPass = localStorage.getItem("pass");
+
+      if (user === savedUser && pass === savedPass) {
+        document.getElementById("status").innerText = "Вход выполнен! ✅";
+      } else {
+        document.getElementById("status").innerText = "Неверный логин или пароль ❌";
+      }
+    }
+  </script>
+</body>
+</html>
